@@ -6,15 +6,17 @@ import numpy as np
 def generate_data(n=1000, p=100, setting=1, tau=0.6, kappa=0.4, seed=None):
     """Return X of shape (n, p), y of shape (n,), and the split index eta.
 
-    X has independent standard normal entries. In settings 1, 2 and 4, the
-    pre-change conditional mean is X[:, 0] + X[:, 1] and the variance is 1.
+    X has independent standard normal entries. Given X, y is Gaussian.
+    In settings 1, 2 and 4, the pre-change mean is X[:, 0] + X[:, 1].
+    The pre-change variance is 1 in settings 1 and 4 and 1 + X[:, 2] ** 2
+    in setting 2.
     In setting 3, the conditional mean is always zero and the pre-change
     conditional variance is X[:, 2] ** 2.
     The following increments apply to rows eta onward, using zero-based indices.
 
     Setting    Mean increment             Variance increment
        1       kappa * X[:, 2]            0
-       2       (kappa / 4) * X[:, 2]      5 * kappa
+       2       kappa * X[:, 2]            kappa * X[:, 2] ** 2
        3       0                          kappa * X[:, 2] ** 2
        4       kappa * X[:, 2] * X[:, 3]  0
 
@@ -51,8 +53,10 @@ def generate_data(n=1000, p=100, setting=1, tau=0.6, kappa=0.4, seed=None):
     if setting == 1:
         mean[eta:] += kappa * post[:, 2]
     elif setting == 2:
-        mean[eta:] += (kappa / 4) * post[:, 2]
-        noise[eta:] *= np.sqrt(1 + 5 * kappa)
+        mean[eta:] += kappa * post[:, 2]
+        variance = 1 + X[:, 2] ** 2
+        variance[eta:] += kappa * post[:, 2] ** 2
+        noise *= np.sqrt(variance)
     elif setting == 4:
         mean[eta:] += kappa * post[:, 2] * post[:, 3]
 
