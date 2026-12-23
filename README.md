@@ -16,14 +16,14 @@ where $P_1$ and $P_2$ are two distinct conditional distributions. The goal is to
 
 ## Simulation settings
 
-We consider four settings. In all four settings, we set $n=1000$, $p=100$ and $\eta=600$. We generate $X_i\sim N(0,I_p)$ and let $Y_i$ given $X_i$ follow a normal distribution. Let $X_{ij}$ denote the $j\text{th}$ coordinate of $X_i$ and let $m_i=X_{i1}+X_{i2}$. The following table gives the conditional mean and variance of $Y_i$ given $X_i$ before and after the change.
+We consider four settings. In all four settings, we set $n=1000$, $p=100$ and $\eta=600$. We generate $X_i\sim N(0,I_p)$ and let $Y_i$ given $X_i$ follow a normal distribution. Let $X_{ij}$ denote the $j\text{th}$ coordinate of $X_i$. The following table gives the conditional mean and variance of $Y_i$ given $X_i$ before and after the change.
 
 | Setting | Mean before | Mean after | Variance before | Variance after |
 | --- | --- | --- | --- | --- |
-| 1 | $m_i$ | $m_i+0.4X_{i3}$ | $1$ | $1$ |
-| 2 | $m_i$ | $m_i+0.4X_{i3}$ | $1+X_{i3}^2$ | $1+1.4X_{i3}^2$ |
+| 1 | $X_{i1}+X_{i2}$ | $X_{i1}+X_{i2}+0.4X_{i3}$ | $1$ | $1$ |
+| 2 | $X_{i1}+X_{i2}$ | $X_{i1}+X_{i2}+0.4X_{i3}$ | $1+X_{i3}^2$ | $1+1.4X_{i3}^2$ |
 | 3 | $0$ | $0$ | $X_{i3}^2$ | $1.4X_{i3}^2$ |
-| 4 | $m_i$ | $m_i+0.4X_{i3}X_{i4}$ | $1$ | $1$ |
+| 4 | $X_{i1}+X_{i2}$ | $X_{i1}+X_{i2}+0.4X_{i3}X_{i4}$ | $1$ | $1$ |
 
 The code for generating the data is in [generate_data.py](generate_data.py).
 
@@ -59,6 +59,6 @@ For each setting and each method, the program reports the mean and median of the
 
 ## Task
 
-Find a method that performs better than CUSUM and OLS. Run the simulations under all four settings and write a report.
+Find a method that is more robust than CUSUM and OLS. Run the simulations under all four settings and write a report.
 
 You are welcome to use AI tools.
