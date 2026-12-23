@@ -14,7 +14,7 @@ TAU = 0.6
 MASTER_SEED = 1
 
 H_MIN = 100
-STEP = 10
+STEP = 1
 
 METHODS = {
     "CUSUM": cusum.detect_change,
