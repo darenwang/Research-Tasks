@@ -21,7 +21,7 @@ We consider four settings. In all four settings, we set $n=1000$, $p=100$ and $\
 | Setting | Mean before | Mean after | Variance before | Variance after |
 | --- | --- | --- | --- | --- |
 | 1 | $m_i$ | $m_i+0.4X_{i3}$ | $1$ | $1$ |
-| 2 | $m_i$ | $m_i+0.1X_{i3}$ | $1$ | $3$ |
+| 2 | $m_i$ | $m_i+0.4X_{i3}$ | $1+X_{i3}^2$ | $1+1.4X_{i3}^2$ |
 | 3 | $0$ | $0$ | $X_{i3}^2$ | $1.4X_{i3}^2$ |
 | 4 | $m_i$ | $m_i+0.4X_{i3}X_{i4}$ | $1$ | $1$ |
 
