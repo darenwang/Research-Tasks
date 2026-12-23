@@ -3,8 +3,8 @@
 import numpy as np
 
 
-def detect_change(X, y, h_min=100, step=10):
-    """Return the split maximizing absolute CUSUM. X is unused."""
+def detect_change(X, y, h_min=100, step=1):
+    """Maximize absolute CUSUM over all admissible splits by default. X is unused."""
     y = np.asarray(y)
     n = len(y)
     if h_min < 1 or 2 * h_min > n or step < 1:
