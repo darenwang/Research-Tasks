@@ -29,7 +29,7 @@ The code for generating the data is in [generate_data.py](generate_data.py).
 
 ## Methods
 
-We provide two methods for estimating $\eta$. Both methods consider candidate change points in $\mathcal{T}=\lbrace 100,110,\ldots,900\rbrace$.
+We provide two methods for estimating $\eta$. Both methods consider every integer in $\mathcal{T}=\lbrace 100,101,\ldots,900\rbrace$ as a candidate change point.
 
 **[CUSUM](cusum.py).** Let $\bar Y_{a:b}$ denote the sample mean of $Y_a,\ldots,Y_b$. The CUSUM estimator is given by
 
@@ -40,7 +40,15 @@ We provide two methods for estimating $\eta$. Both methods consider candidate ch
 \left|\bar Y_{1:t}-\bar Y_{t+1:n}\right|.
 ```
 
-**[Ordinary least squares (OLS)](linear_regression.py).** For each candidate change point $t$, we fit a separate linear regression model with an intercept on each side of $t$. Let $\mathrm{RSS}(a,b)$ denote the residual sum of squares from regressing $Y_i$ on $X_i$ for $i=a,\ldots,b$. The OLS estimator is given by
+**[Ordinary least squares (OLS)](linear_regression.py).** For integers $1\leq a\leq b\leq n$, define the residual sum of squares on the segment from $a$ through $b$ by
+
+```math
+\mathrm{RSS}(a,b)
+=\min_{\alpha\in\mathbb{R},\,\beta\in\mathbb{R}^p}
+\sum_{i=a}^{b}(Y_i-\alpha-X_i^\top\beta)^2.
+```
+
+For each candidate change point $t$, we estimate the intercept and regression coefficients separately on the two segments $1,\ldots,t$ and $t+1,\ldots,n$. The OLS estimator is given by
 
 ```math
 \widehat\eta_{\mathrm{OLS}}
